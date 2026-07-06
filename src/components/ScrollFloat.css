@@ -1,0 +1,20 @@
+.scroll-float {
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.scroll-float-text {
+    display: inline-block;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+}
+
+.char {
+    display: inline-block;
+    will-change: transform, opacity;
+}

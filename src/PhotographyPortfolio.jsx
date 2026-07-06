@@ -1,7 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
+import BlurText from "./BlurText";
+import RotatingText from "./components/RotatingText";
 import {
-  Menu, X, Play, Github, Mail, ChevronDown, Award, Users, Zap
-} from 'lucide-react';
+  Menu,
+  X,
+  Play,
+  Github,
+  Mail,
+  ChevronDown,
+  Award,
+  Users,
+  Zap,
+} from "lucide-react";
+import ScrollFloat from "./components/ScrollFloat";
 
 export default function PhotographyPortfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,10 +25,12 @@ export default function PhotographyPortfolio() {
       const docHeight = document.documentElement.scrollHeight;
       const scrolled = window.scrollY;
       const total = docHeight - windowHeight;
+
       setScrollProgress((scrolled / total) * 100);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const sections = [
@@ -26,84 +39,104 @@ export default function PhotographyPortfolio() {
       title: "Urban Cinematic",
       category: "Video Editing",
       color: "from-purple-600 to-blue-600",
-      description: "4K cinematic masterpiece with color grading"
+      description: "4K cinematic masterpiece with color grading",
     },
     {
       id: 2,
       title: "Nature Photography",
       category: "Photography",
       color: "from-green-600 to-teal-600",
-      description: "Stunning landscape photography"
+      description: "Stunning landscape photography",
     },
     {
       id: 3,
       title: "Wedding Montage",
       category: "Video Production",
       color: "from-pink-600 to-rose-600",
-      description: "Emotional wedding highlights"
+      description: "Emotional wedding highlights",
     },
     {
       id: 4,
       title: "Product Photography",
       category: "Photography",
       color: "from-yellow-600 to-orange-600",
-      description: "Commercial product showcase"
+      description: "Commercial product showcase",
     },
     {
       id: 5,
       title: "Music Video",
       category: "Video Editing",
       color: "from-indigo-600 to-purple-600",
-      description: "Professional music video production"
-    }
+      description: "Professional music video production",
+    },
   ];
 
   return (
-    <div className="w-full bg-black text-white overflow-x-hidden" ref={containerRef}>
-      {/* Scroll Progress Bar */}
+    <div
+      className="w-full bg-black text-white overflow-x-hidden"
+      ref={containerRef}
+    >
+      {/* Scroll Progress */}
       <div
         className="fixed top-0 left-0 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 z-50"
-        style={{ width: `${scrollProgress}%`, boxShadow: '0 0 20px rgba(168, 85, 247, 0.6)' }}
+        style={{
+          width: `${scrollProgress}%`,
+          boxShadow: "0 0 20px rgba(168,85,247,.6)",
+        }}
       />
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full backdrop-blur-md bg-black/70 z-40 border-b border-purple-500/20 h-20 flex items-center">
-        <div className="max-w-7xl mx-auto w-full px-4 flex justify-between items-center">
-          <div className="text-3xl font-black">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-600 bg-clip-text text-transparent">SAMITH</span>
-            <span className="ml-2 text-white">M</span>
+      {/* Navbar */}
+      <nav className="fixed top-0 w-full bg-black/70 backdrop-blur-md border-b border-purple-500/20 z-40 h-20 flex items-center">
+        <div className="max-w-7xl mx-auto w-full px-4 flex items-center justify-between">
+
+          {/* Logo */}
+          <div className="flex items-center gap-2">
+            <BlurText
+              text="SAMITH"
+              delay={70}
+              className="text-3xl font-black uppercase text-purple-400"
+            />
+
+            <BlurText
+              text="M"
+              delay={500}
+              className="text-3xl font-black uppercase text-white"
+            />
           </div>
+
+          {/* Desktop Menu */}
           <div className="hidden md:flex gap-12">
-            {['Home','Portfolio','About','Contact'].map(item => (
+            {["Home", "Portfolio", "About", "Contact"].map((item) => (
               <a
                 key={item}
                 href={`#${item}`}
-                className="text-sm font-bold uppercase tracking-wider relative group"
                 onClick={() => setMenuOpen(false)}
+                className="text-sm font-bold uppercase tracking-wider relative group"
               >
-                <span className="relative">
-                  {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-600 group-hover:w-full transition-all duration-500"></span>
-                </span>
+                {item}
+
+                <span className="absolute left-0 bottom-0 h-0.5 w-0 bg-gradient-to-r from-purple-400 to-pink-500 transition-all duration-500 group-hover:w-full"></span>
               </a>
             ))}
           </div>
+
+          {/* Mobile Button */}
           <button
-            className="md:hidden text-2xl"
-            onClick={() => setMenuOpen(prev => !prev)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="md:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
+
         {menuOpen && (
-          <div className="absolute top-20 left-0 w-full bg-black/90 backdrop-blur-md flex flex-col items-center gap-8 py-8 md:hidden z-40">
-            {['Home','Portfolio','About','Contact'].map(item => (
+          <div className="absolute top-20 left-0 w-full bg-black/90 backdrop-blur-md flex flex-col items-center gap-8 py-8 md:hidden">
+            {["Home", "Portfolio", "About", "Contact"].map((item) => (
               <a
                 key={item}
                 href={`#${item}`}
-                className="text-xl font-bold uppercase tracking-wide text-purple-400 hover:text-pink-500 transition"
                 onClick={() => setMenuOpen(false)}
+                className="text-xl font-bold uppercase text-purple-400 hover:text-pink-500"
               >
                 {item}
               </a>
@@ -127,16 +160,21 @@ export default function PhotographyPortfolio() {
             <Play className="w-24 h-24 text-white relative animate-bounce-slow" fill="white" />
           </div>
 
-          <div className="space-y-4">
-            <h1 className="text-7xl md:text-8xl lg:text-9xl font-black leading-tight uppercase tracking-tighter">
-              <span className="block overflow-hidden">
-                <span className="inline-block animate-slide-up" style={{ animationDelay: '0s' }}>I’M SAMITH</span>
-              </span>
-              <span className="block bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent overflow-hidden mt-2">
-                <span className="inline-block animate-slide-up" style={{ animationDelay: '0.2s' }}>VISUAL ARTIST</span>
-              </span>
-            </h1>
-          </div>
+<div className="space-y-4">
+
+<ScrollFloat
+  animationDuration={1.2}
+  ease="power4.out"
+  stagger={0.06}
+  containerClassName="w-full"
+  textClassName="text-white"
+>
+  I'M SAMITH
+</ScrollFloat>
+
+
+
+</div>            
 
           <p
             className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto opacity-0 animate-fade-in"
